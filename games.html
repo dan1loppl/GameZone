@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <!-- ============================================
+         META TAGS - Configurações do documento
+         ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GameZone - Catálogo completo de jogos com reviews, trailers e downloads.">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <title>GameZone - Jogos e Reviews</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ============================================
+         LOADING SCREEN
+         ============================================ -->
+    <div class="loading-screen" id="loadingScreen" aria-label="Carregando">
+        <div class="loader">
+            <div class="loader__ring"></div>
+            <div class="loader__ring"></div>
+            <div class="loader__ring"></div>
+            <span class="loader__text">LOADING</span>
+        </div>
+    </div>
+
+    <!-- Cursor personalizado -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <!-- ============================================
+         HEADER
+         ============================================ -->
+    <header class="header" id="header">
+        <div class="header__container container">
+            <a href="index.html" class="header__logo" aria-label="GameZone - Página inicial">
+                <span class="header__logo-text">
+                    Game<span class="header__logo-highlight">Zone</span>
+                </span>
+                <span class="header__logo-glitch" aria-hidden="true">GameZone</span>
+            </a>
+
+            <button class="header__menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span class="header__menu-bar"></span>
+                <span class="header__menu-bar"></span>
+                <span class="header__menu-bar"></span>
+            </button>
+
+            <nav class="header__nav" id="mainNav" aria-label="Navegação principal">
+                <ul class="header__nav-list">
+                    <li class="header__nav-item">
+                        <a href="index.html" class="header__nav-link">Home</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="games.html" class="header__nav-link header__nav-link--active" aria-current="page">Jogos & Reviews</a>
+                    </li>
+                    <li class="header__nav-item">
+                        <a href="contact.html" class="header__nav-link">Contato</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="header__progress" id="scrollProgress"></div>
+    </header>
+
+    <!-- ============================================
+         MAIN
+         ============================================ -->
+    <main class="main">
+        <!-- ============================================
+             PAGE HEADER - Cabeçalho da página
+             ============================================ -->
+        <section class="page-header">
+            <div class="page-header__bg"></div>
+            <div class="container">
+                <h1 class="page-header__title animate-on-scroll">
+                    <span class="page-header__icon" aria-hidden="true"></span>
+                    Catálogo de <span class="text-gradient">Jogos</span>
+                </h1>
+                <p class="page-header__subtitle animate-on-scroll">
+                    Explore nossa biblioteca com os melhores títulos do mercado
+                </p>
+            </div>
+        </section>
+
+        <!-- ============================================
+             GAMES CATALOG - Catálogo de jogos
+             ============================================ -->
+        <section class="games-catalog section" aria-labelledby="games-title">
+            <div class="container">
+                <!-- Filtros de categoria -->
+                <div class="games-catalog__filters animate-on-scroll">
+                    <span class="games-catalog__filter-label">Filtrar por:</span>
+                    <div class="games-catalog__filter-buttons" role="group" aria-label="Filtros de categoria">
+                        <button
+                            class="filter-btn filter-btn--active"
+                            data-filter="all"
+                            aria-pressed="true"
+                        >
+                            <span class="filter-btn__label">Todos</span>
+                            <span class="filter-btn__count">24</span>
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="rpg"
+                            aria-pressed="false"
+                        >
+                            <span class="filter-btn__label">RPG</span>
+                            <span class="filter-btn__count">8</span>
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="action"
+                            aria-pressed="false"
+                        >
+                            <span class="filter-btn__label">Ação</span>
+                            <span class="filter-btn__count">9</span>
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="fps"
+                            aria-pressed="false"
+                        >
+                            <span class="filter-btn__label">FPS</span>
+                            <span class="filter-btn__count">5</span>
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="adventure"
+                            aria-pressed="false"
+                        >
+                            <span class="filter-btn__label">Aventura</span>
+                            <span class="filter-btn__count">1</span>
+                        </button>
+                        <button
+                            class="filter-btn"
+                            data-filter="moba"
+                            aria-pressed="false"
+                        >
+                            <span class="filter-btn__label">MOBA</span>
+                            <span class="filter-btn__count">1</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Controles de visualização -->
+                <div class="games-catalog__controls animate-on-scroll">
+                    <div class="games-catalog__search">
+                        <svg class="games-catalog__search-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <input type="text" class="games-catalog__search-input" id="gameSearch" placeholder="Buscar jogos..." aria-label="Buscar jogos">
+                    </div>
+
+                    <div class="games-catalog__view-options">
+                        <span class="games-catalog__view-label">Visualização:</span>
+                        <div class="games-catalog__view-buttons" role="group" aria-label="Modo de visualização">
+                            <button class="view-btn view-btn--active" data-view="grid" aria-label="Visualização em grid" title="Grid">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z"/>
+                                </svg>
+                            </button>
+                            <button class="view-btn" data-view="compact" aria-label="Visualização compacta" title="Compacto">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/>
+                                </svg>
+                            </button>
+                            <button class="view-btn" data-view="list" aria-label="Visualização em lista" title="Lista">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M4 14h4v-4H4v4zm0 5h4v-4H4v4zM4 9h4V5H4v4zm5 5h12v-4H9v4zm0 5h12v-4H9v4zM9 5v4h12V5H9z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="games-catalog__per-page">
+                        <label for="gamesPerPage" class="games-catalog__per-page-label">Exibir:</label>
+                        <select id="gamesPerPage" class="games-catalog__per-page-select">
+                            <option value="8">8</option>
+                            <option value="12" selected>12</option>
+                            <option value="24">24</option>
+                            <option value="all">Todos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Contador de resultados -->
+                <div class="games-catalog__results animate-on-scroll">
+                    <span class="games-catalog__results-text">
+                        Exibindo <strong id="showingCount">12</strong> de <strong id="totalCount">24</strong> jogos
+                    </span>
+                </div>
+
+                <!-- Grid de jogos -->
+                <div class="games-catalog__grid" id="gamesGrid" data-view="grid">
+                    <!-- Game Card 1 - Elden Ring -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="0">
+                        <!-- Imagem do jogo -->
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/elden-ring.jpg"
+                                alt="Elden Ring - Arte do jogo"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <!-- Overlay com ações rápidas -->
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('elden-ring')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Elden Ring')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <!-- Badge de categoria -->
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <!-- Nota do jogo -->
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.5</span>
+                            </div>
+                        </div>
+
+                        <!-- Informações do jogo -->
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Elden Ring</h3>
+                            <p class="game-card__description">
+                                Explore um mundo vasto e perigoso neste aclamado RPG de ação dos criadores de Dark Souls.
+                            </p>
+
+                            <!-- Tags -->
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Open World</span>
+                                <span class="game-card__tag">Souls-like</span>
+                            </div>
+
+                            <!-- Preço e botão -->
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 249,90</span>
+                                <button class="game-card__btn game-card__btn--demo" onclick="GameZone.downloadGame('Elden Ring')">
+                                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Demo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Efeito glow -->
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 2 - Valorant -->
+                    <article class="game-card animate-on-scroll" data-category="fps" data-delay="100">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/valorant.jpg"
+                                alt="Valorant - Arte promocional"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('valorant')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Valorant')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--fps">FPS</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.8</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Valorant</h3>
+                            <p class="game-card__description">
+                                Um jogo de tiro tático 5v5 baseado em personagens com habilidades únicas.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Tático</span>
+                                <span class="game-card__tag">Competitivo</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price game-card__price--free">Grátis</span>
+                                <button class="game-card__btn game-card__btn--free" onclick="GameZone.downloadGame('Valorant')">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 3 - God of War -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="200">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/god-of-war.jpg"
+                                alt="God of War - Kratos e Atreus"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('god-of-war')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('God of War')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.8</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">God of War</h3>
+                            <p class="game-card__description">
+                                Kratos retorna em uma jornada nórdica emocionante ao lado de seu filho Atreus.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Aventura</span>
+                                <span class="game-card__tag">Mitologia</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 199,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('God of War')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 4 - The Witcher 3 -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="300">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/theWitcher3.png"
+                                alt="The Witcher 3 - Geralt de Rivia"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('witcher-3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('The Witcher 3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.7</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">The Witcher 3</h3>
+                            <p class="game-card__description">
+                                Torne-se Geralt de Rivia, um caçador de monstros profissional em busca de sua filha adotiva.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Open World</span>
+                                <span class="game-card__tag">Story-Rich</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 79,90</span>
+                                <button class="game-card__btn game-card__btn--demo" onclick="GameZone.downloadGame('The Witcher 3')">
+                                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg> Demo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 5 - Cyberpunk 2077 -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="400">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/cypher_future.jpg"
+                                alt="Cyberpunk 2077 - Night City"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('cyberpunk-2077')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Cyberpunk 2077')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.5</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Cyberpunk 2077</h3>
+                            <p class="game-card__description">
+                                Explore Night City, uma megalópole futurista obcecada por poder, glamour e modificação corporal.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Open World</span>
+                                <span class="game-card__tag">Sci-Fi</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 199,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Cyberpunk 2077')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 6 - Red Dead Redemption 2 -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="500">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/Red-Dead-Redemption-2.jpg"
+                                alt="Red Dead Redemption 2 - Arthur Morgan"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('rdr2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Red Dead Redemption 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.8</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Red Dead Redemption 2</h3>
+                            <p class="game-card__description">
+                                Uma épica história de vida fora da lei no coração da América em uma era de declínio.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Western</span>
+                                <span class="game-card__tag">Story-Rich</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 239,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Red Dead Redemption 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 7 - Hogwarts Legacy -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="600">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/HogwartsLegacy.jpg"
+                                alt="Hogwarts Legacy - Escola de Magia"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('hogwarts-legacy')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Hogwarts Legacy')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.9</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Hogwarts Legacy</h3>
+                            <p class="game-card__description">
+                                Viva a vida de um estudante em Hogwarts no século 19. Explore, aprenda magias e desvende mistérios.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Fantasia</span>
+                                <span class="game-card__tag">Magia</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 299,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Hogwarts Legacy')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 8 - CS2 -->
+                    <article class="game-card animate-on-scroll" data-category="fps" data-delay="700">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/counter-strike-2.jpg"
+                                alt="Counter-Strike 2"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('cs2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Counter-Strike 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--fps">FPS</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.7</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Counter-Strike 2</h3>
+                            <p class="game-card__description">
+                                O lendário FPS competitivo retorna com gráficos renovados e mecânicas aprimoradas.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Competitivo</span>
+                                <span class="game-card__tag">Tático</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price game-card__price--free">Grátis</span>
+                                <button class="game-card__btn game-card__btn--free" onclick="GameZone.downloadGame('Counter-Strike 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 9 - Horizon Forbidden West -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="800">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/HorizonForbiddenWest.jpg"
+                                alt="Horizon Forbidden West - Aloy"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('horizon-fw')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Horizon Forbidden West')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.1</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Horizon Forbidden West</h3>
+                            <p class="game-card__description">
+                                Aloy viaja para o Oeste Proibido para investigar uma misteriosa praga que mata tudo o que toca.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Open World</span>
+                                <span class="game-card__tag">Pós-Apocalíptico</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 249,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Horizon Forbidden West')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 10 - Spider-Man 2 -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="900">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/marvels-spider-man.jpeg"
+                                alt="Marvel's Spider-Man 2"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('spiderman-2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Spider-Man 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.3</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Marvel's Spider-Man 2</h3>
+                            <p class="game-card__description">
+                                Peter Parker e Miles Morales enfrentam o Venom e Kraven em uma Nova York expandida.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Super-Herói</span>
+                                <span class="game-card__tag">Open World</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 349,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Spider-Man 2')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 11 - Fortnite -->
+                    <article class="game-card animate-on-scroll" data-category="fps" data-delay="1000">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/fortnite.jpg"
+                                alt="Fortnite Battle Royale"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('fortnite')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Fortnite')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--fps">Battle Royale</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.4</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Fortnite</h3>
+                            <p class="game-card__description">
+                                O battle royale mais popular do mundo com construções, eventos ao vivo e crossovers épicos.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Battle Royale</span>
+                                <span class="game-card__tag">Construção</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price game-card__price--free">Grátis</span>
+                                <button class="game-card__btn game-card__btn--free" onclick="GameZone.downloadGame('Fortnite')">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 12 - Baldur's Gate 3 -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="1100">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/Baldurs-Gate-3.jpg"
+                                alt="Baldur's Gate 3"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('bg3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Baldurs Gate 3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.9</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Baldur's Gate 3</h3>
+                            <p class="game-card__description">
+                                O GOTY 2023! Um RPG épico com escolhas que importam, baseado em Dungeons & Dragons.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Turn-Based</span>
+                                <span class="game-card__tag">D&D</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 199,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Baldurs Gate 3')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 13 - GTA V -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="1200">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/GRAND-THEFT-AUTO-V.jpg"
+                                alt="Grand Theft Auto V"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('gta-v')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('GTA V')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.6</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Grand Theft Auto V</h3>
+                            <p class="game-card__description">
+                                Três criminosos em Los Santos. Uma história épica de crimes, traições e perseguições.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Open World</span>
+                                <span class="game-card__tag">Crime</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 99,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('GTA V')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 14 - Minecraft -->
+                    <article class="game-card animate-on-scroll" data-category="adventure" data-delay="1300">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/minecraft.jpg"
+                                alt="Minecraft"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('minecraft')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Minecraft')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--adventure">Aventura</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.4</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Minecraft</h3>
+                            <p class="game-card__description">
+                                O jogo mais vendido de todos os tempos. Construa, explore e sobreviva em mundos infinitos.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Sandbox</span>
+                                <span class="game-card__tag">Sobrevivência</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 119,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Minecraft')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 15 - League of Legends -->
+                    <article class="game-card animate-on-scroll" data-category="moba" data-delay="1400">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/league-of-legends.jpg"
+                                alt="League of Legends"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('lol')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('League of Legends')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--moba">MOBA</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.6</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">League of Legends</h3>
+                            <p class="game-card__description">
+                                O MOBA mais jogado do mundo. Escolha seu campeão e domine o Summoner's Rift.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Competitivo</span>
+                                <span class="game-card__tag">Esports</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price game-card__price--free">Grátis</span>
+                                <button class="game-card__btn game-card__btn--free" onclick="GameZone.downloadGame('League of Legends')">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 16 - Sekiro -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="1500">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/sekiro.jpg"
+                                alt="Sekiro: Shadows Die Twice"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('sekiro')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Sekiro')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.4</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Sekiro: Shadows Die Twice</h3>
+                            <p class="game-card__description">
+                                Um shinobi em busca de vingança no Japão feudal. GOTY 2019 pela FromSoftware.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Souls-like</span>
+                                <span class="game-card__tag">Ninja</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 199,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Sekiro')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 17 - Apex Legends -->
+                    <article class="game-card animate-on-scroll" data-category="fps" data-delay="1600">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/apex.jpg"
+                                alt="Apex Legends"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('apex')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Apex Legends')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--fps">FPS</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.8</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Apex Legends</h3>
+                            <p class="game-card__description">
+                                Battle royale com lendas únicas. Movimento fluido e combate tático em equipes.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Battle Royale</span>
+                                <span class="game-card__tag">Hero Shooter</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price game-card__price--free">Grátis</span>
+                                <button class="game-card__btn game-card__btn--free" onclick="GameZone.downloadGame('Apex Legends')">
+                                    <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg> Baixar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 18 - Final Fantasy XVI -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="1700">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/FinalFantasy.jpg"
+                                alt="Final Fantasy XVI"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('ff16')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Final Fantasy XVI')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.7</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Final Fantasy XVI</h3>
+                            <p class="game-card__description">
+                                Clive Rosfield busca vingança em Valisthea. Combate intenso com invocações épicas.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">JRPG</span>
+                                <span class="game-card__tag">Fantasia</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 299,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Final Fantasy XVI')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 19 - The Last of Us Part II -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="1800">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/the-last-of-us-part-2.jpg"
+                                alt="The Last of Us Part II"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('tlou2')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('The Last of Us Part II')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Ação</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.3</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">The Last of Us Part II</h3>
+                            <p class="game-card__description">
+                                Ellie embarca em uma jornada implacável de vingança em um mundo pós-apocalíptico brutal.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Survival</span>
+                                <span class="game-card__tag">Narrativo</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 249,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('The Last of Us Part II')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 20 - Hades -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="1900">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/hades.jpg"
+                                alt="Hades"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('hades')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Hades')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Roguelike</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.5</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Hades</h3>
+                            <p class="game-card__description">
+                                Zagreus tenta escapar do Submundo grego. Roguelike premiado com narrativa excepcional.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Roguelike</span>
+                                <span class="game-card__tag">Mitologia</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 57,99</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Hades')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 21 - Resident Evil 4 Remake -->
+                    <article class="game-card animate-on-scroll" data-category="action" data-delay="2000">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/Resident-evil-4.jpg"
+                                alt="Resident Evil 4 Remake"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('re4')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Resident Evil 4 Remake')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--action">Horror</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">9.4</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Resident Evil 4 Remake</h3>
+                            <p class="game-card__description">
+                                Leon S. Kennedy retorna em uma missão de resgate na Espanha rural. O clássico renascido.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Survival Horror</span>
+                                <span class="game-card__tag">Third Person</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 249,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Resident Evil 4 Remake')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 22 - Diablo IV -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="2100">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/diablo-iv.jpg"
+                                alt="Diablo IV"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('diablo4')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Diablo IV')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">ARPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.5</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Diablo IV</h3>
+                            <p class="game-card__description">
+                                Lilith retorna a Santuário. Hack and slash sombrio com mundo aberto e temporadas.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">ARPG</span>
+                                <span class="game-card__tag">Loot</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 299,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Diablo IV')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 23 - Call of Duty: Modern Warfare III -->
+                    <article class="game-card animate-on-scroll" data-category="fps" data-delay="2200">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/call-of-duty-modern-warfare-iii.jpg"
+                                alt="Call of Duty: Modern Warfare III"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('cod-mw3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Call of Duty: MW3')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--fps">FPS</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">7.5</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Call of Duty: MW III</h3>
+                            <p class="game-card__description">
+                                A franquia de tiro mais vendida retorna com campanha, multiplayer e modo zombies.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Multiplayer</span>
+                                <span class="game-card__tag">Militar</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 349,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Call of Duty: MW3')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+
+                    <!-- Game Card 24 - Starfield -->
+                    <article class="game-card animate-on-scroll" data-category="rpg" data-delay="2300">
+                        <div class="game-card__image-wrapper">
+                            <img
+                                src="assets/images/starfield.jpg"
+                                alt="Starfield"
+                                class="game-card__image"
+                                loading="lazy"
+                            >
+                            <div class="game-card__quick-actions">
+                                <button class="game-card__action game-card__action--favorite" aria-label="Adicionar aos favoritos" onclick="GameZone.toggleFavorite('starfield')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                                <button class="game-card__action" aria-label="Ver detalhes" onclick="GameZone.showGameDetails('Starfield')">
+                                    <svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                                </button>
+                            </div>
+                            <span class="game-card__badge game-card__badge--rpg">RPG</span>
+                            <div class="game-card__rating">
+                                <span class="game-card__rating-icon"><svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></span>
+                                <span class="game-card__rating-value">8.3</span>
+                            </div>
+                        </div>
+
+                        <div class="game-card__info">
+                            <h3 class="game-card__title">Starfield</h3>
+                            <p class="game-card__description">
+                                A primeira nova franquia da Bethesda em 25 anos. Explore mais de 1000 planetas.
+                            </p>
+
+                            <div class="game-card__tags">
+                                <span class="game-card__tag">Espacial</span>
+                                <span class="game-card__tag">Open World</span>
+                            </div>
+
+                            <div class="game-card__footer">
+                                <span class="game-card__price">R$ 299,90</span>
+                                <button class="game-card__btn" onclick="GameZone.downloadGame('Starfield')">
+                                    <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="game-card__glow"></div>
+                    </article>
+                </div>
+
+                <!-- Paginação dos jogos -->
+                <div class="games-catalog__pagination animate-on-scroll" id="gamesPagination">
+                    <button class="games-pagination__btn games-pagination__btn--prev" id="gamesPrevBtn" aria-label="Página anterior" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <div class="games-pagination__numbers" id="gamesPaginationNumbers">
+                        <!-- Números de página serão inseridos via JS -->
+                    </div>
+                    <button class="games-pagination__btn games-pagination__btn--next" id="gamesNextBtn" aria-label="Próxima página">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- Botão para carregar mais (alternativa à paginação) -->
+                <div class="games-catalog__load-more animate-on-scroll" id="loadMoreContainer" style="display: none;">
+                    <button class="btn btn--secondary games-catalog__load-more-btn" id="loadMoreBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+                        Carregar mais jogos
+                    </button>
+                </div>
+
+                <!-- Mensagem quando não há resultados -->
+                <div class="games-catalog__empty" id="gamesEmpty" hidden>
+                    <span class="games-catalog__empty-icon">GZ</span>
+                    <p class="games-catalog__empty-text">Nenhum jogo encontrado nesta categoria.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             REVIEWS SECTION - Avaliações dos usuários
+             ============================================ -->
+        <section class="reviews section" aria-labelledby="reviews-title">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        Avaliações
+                    </span>
+                    <h2 class="section__title" id="reviews-title">
+                        O que os <span class="text-gradient">Gamers</span> dizem
+                    </h2>
+                    <p class="section__subtitle">
+                        Confira as avaliações da nossa comunidade sobre os jogos mais populares
+                    </p>
+                </header>
+
+                <!-- Estatísticas gerais de reviews -->
+                <div class="reviews__stats animate-on-scroll">
+                    <div class="reviews__stat">
+                        <span class="reviews__stat-value">4.8</span>
+                        <div class="reviews__stat-stars">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" opacity="0.5"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </div>
+                        <span class="reviews__stat-label">Média Geral</span>
+                    </div>
+                    <div class="reviews__stat">
+                        <span class="reviews__stat-value">200+</span>
+                        <span class="reviews__stat-label">Total de Reviews</span>
+                    </div>
+                    <div class="reviews__stat">
+                        <span class="reviews__stat-value">94%</span>
+                        <span class="reviews__stat-label">Recomendam</span>
+                    </div>
+                    <div class="reviews__stat">
+                        <span class="reviews__stat-value">24</span>
+                        <span class="reviews__stat-label">Jogos Avaliados</span>
+                    </div>
+                </div>
+
+                <!-- Filtros de reviews -->
+                <div class="reviews__filters animate-on-scroll">
+                    <div class="reviews__filter-group">
+                        <label class="reviews__filter-label">Filtrar por jogo:</label>
+                        <select class="reviews__filter-select" id="reviewGameFilter">
+                            <option value="all">Todos os jogos</option>
+                            <option value="elden-ring">Elden Ring</option>
+                            <option value="god-of-war">God of War</option>
+                            <option value="valorant">Valorant</option>
+                            <option value="witcher-3">The Witcher 3</option>
+                            <option value="cyberpunk-2077">Cyberpunk 2077</option>
+                            <option value="rdr2">Red Dead Redemption 2</option>
+                            <option value="hogwarts-legacy">Hogwarts Legacy</option>
+                            <option value="baldurs-gate-3">Baldur's Gate 3</option>
+                            <option value="gta-v">GTA V</option>
+                            <option value="spider-man-2">Spider-Man 2</option>
+                            <option value="horizon">Horizon Forbidden West</option>
+                            <option value="sekiro">Sekiro</option>
+                            <option value="hades">Hades</option>
+                            <option value="re4">Resident Evil 4</option>
+                            <option value="tlou2">The Last of Us Part II</option>
+                            <option value="diablo-4">Diablo IV</option>
+                            <option value="starfield">Starfield</option>
+                            <option value="minecraft">Minecraft</option>
+                            <option value="fortnite">Fortnite</option>
+                            <option value="apex">Apex Legends</option>
+                            <option value="lol">League of Legends</option>
+                            <option value="cs2">Counter-Strike 2</option>
+                            <option value="ff16">Final Fantasy XVI</option>
+                            <option value="cod-mw3">Call of Duty: MW III</option>
+                        </select>
+                    </div>
+                    <div class="reviews__filter-group">
+                        <label class="reviews__filter-label">Ordenar por:</label>
+                        <select class="reviews__filter-select" id="reviewSortFilter">
+                            <option value="recent">Mais recentes</option>
+                            <option value="helpful">Mais úteis</option>
+                            <option value="highest">Maior nota</option>
+                            <option value="lowest">Menor nota</option>
+                        </select>
+                    </div>
+                    <div class="reviews__filter-group">
+                        <label class="reviews__filter-label">Nota mínima:</label>
+                        <div class="reviews__rating-filter">
+                            <button class="reviews__rating-btn reviews__rating-btn--active" data-rating="all">Todas</button>
+                            <button class="reviews__rating-btn" data-rating="5">5★</button>
+                            <button class="reviews__rating-btn" data-rating="4">4★+</button>
+                            <button class="reviews__rating-btn" data-rating="3">3★+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid de Reviews -->
+                <div class="reviews__grid" id="reviewsGrid">
+                    <!-- Review Card 1 -->
+                    <article class="review-card animate-on-scroll" data-game="elden-ring">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar">
+                                    <span class="review-card__avatar-text">MG</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">MasterGamer_BR</span>
+                                    <span class="review-card__badge review-card__badge--verified">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                        Compra Verificada
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">5.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/elden-ring.jpg" alt="Elden Ring" class="review-card__game-img">
+                            <span class="review-card__game-name">Elden Ring</span>
+                        </div>
+                        <h3 class="review-card__title">Obra-prima absoluta!</h3>
+                        <p class="review-card__content">
+                            FromSoftware superou todas as expectativas. O mundo aberto é gigantesco e cheio de segredos.
+                            A combinação com o estilo souls-like é perfeita. Já são mais de 200 horas e ainda tenho muito a descobrir.
+                            A direção de arte é impecável e cada boss é uma experiência única.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Mundo aberto incrível</li>
+                                    <li>Combate desafiador</li>
+                                    <li>Direção de arte</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Pode ser muito difícil</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    245h jogadas
+                                </span>
+                                <span class="review-card__date">há 3 dias</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>142</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>3</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Review Card 2 -->
+                    <article class="review-card animate-on-scroll" data-game="god-of-war">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar review-card__avatar--gold">
+                                    <span class="review-card__avatar-text">KS</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">KratosSlayer</span>
+                                    <span class="review-card__badge review-card__badge--top">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                        Top Reviewer
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">5.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/god-of-war.jpg" alt="God of War" class="review-card__game-img">
+                            <span class="review-card__game-name">God of War</span>
+                        </div>
+                        <h3 class="review-card__title">Uma jornada emocional épica</h3>
+                        <p class="review-card__content">
+                            A relação entre Kratos e Atreus é o coração deste jogo. A Santa Monica Studio conseguiu
+                            reinventar a franquia mantendo a essência do personagem. Os combates são viscerais e a
+                            história te prende do início ao fim. Chorei no final.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>História emocionante</li>
+                                    <li>Gráficos impressionantes</li>
+                                    <li>Combate satisfatório</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Bosses repetitivos</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    86h jogadas
+                                </span>
+                                <span class="review-card__date">há 1 semana</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>289</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>5</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Review Card 3 -->
+                    <article class="review-card animate-on-scroll" data-game="valorant">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar review-card__avatar--purple">
+                                    <span class="review-card__avatar-text">AP</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">AimPro_2024</span>
+                                    <span class="review-card__badge review-card__badge--verified">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                        Compra Verificada
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">4.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/valorant.jpg" alt="Valorant" class="review-card__game-img">
+                            <span class="review-card__game-name">Valorant</span>
+                        </div>
+                        <h3 class="review-card__title">Competitivo viciante, mas tóxico</h3>
+                        <p class="review-card__content">
+                            O jogo em si é excelente. Mecânicas sólidas, agentes interessantes e atualizações constantes.
+                            O problema é a comunidade que pode ser bem tóxica. Se você conseguir ignorar isso,
+                            é um dos melhores FPS táticos do mercado.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Gratuito</li>
+                                    <li>Gameplay sólido</li>
+                                    <li>Anti-cheat eficiente</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Comunidade tóxica</li>
+                                    <li>Skins caras</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    1.2K horas
+                                </span>
+                                <span class="review-card__date">há 2 dias</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>567</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>42</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Review Card 4 -->
+                    <article class="review-card animate-on-scroll" data-game="witcher-3">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar">
+                                    <span class="review-card__avatar-text">WH</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">WitcherHunter</span>
+                                    <span class="review-card__badge review-card__badge--verified">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                        Compra Verificada
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">5.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/theWitcher3.png" alt="The Witcher 3" class="review-card__game-img">
+                            <span class="review-card__game-name">The Witcher 3</span>
+                        </div>
+                        <h3 class="review-card__title">O padrão ouro dos RPGs</h3>
+                        <p class="review-card__content">
+                            Mesmo anos após o lançamento, The Witcher 3 continua sendo referência. As quests secundárias
+                            são melhores que a história principal de muitos jogos. Blood and Wine é praticamente um jogo
+                            completo. CD Projekt RED criou algo especial aqui.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Narrativa excepcional</li>
+                                    <li>Mundo vivo</li>
+                                    <li>DLCs incríveis</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Combate simples</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    312h jogadas
+                                </span>
+                                <span class="review-card__date">há 5 dias</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>421</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>8</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Review Card 5 -->
+                    <article class="review-card animate-on-scroll" data-game="elden-ring">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar review-card__avatar--red">
+                                    <span class="review-card__avatar-text">DR</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">DarkRider99</span>
+                                    <span class="review-card__badge review-card__badge--new">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                                        Novo Membro
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" opacity="0.3"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">3.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/elden-ring.jpg" alt="Elden Ring" class="review-card__game-img">
+                            <span class="review-card__game-name">Elden Ring</span>
+                        </div>
+                        <h3 class="review-card__title">Bom, mas muito difícil para casuais</h3>
+                        <p class="review-card__content">
+                            O jogo é bonito e bem feito, mas a dificuldade é absurda. Não existe modo fácil e
+                            para quem não tem muito tempo para jogar, pode ser frustrante. Entendo o apelo,
+                            mas não é para todo mundo.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Visuais lindos</li>
+                                    <li>Mundo interessante</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Muito difícil</li>
+                                    <li>Sem modo fácil</li>
+                                    <li>Curva de aprendizado</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    18h jogadas
+                                </span>
+                                <span class="review-card__date">há 1 dia</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>89</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>156</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+
+                    <!-- Review Card 6 -->
+                    <article class="review-card animate-on-scroll" data-game="valorant">
+                        <header class="review-card__header">
+                            <div class="review-card__user">
+                                <div class="review-card__avatar review-card__avatar--cyan">
+                                    <span class="review-card__avatar-text">RG</span>
+                                </div>
+                                <div class="review-card__user-info">
+                                    <span class="review-card__username">RadiantGirl</span>
+                                    <span class="review-card__badge review-card__badge--top">
+                                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                        Top Reviewer
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="review-card__rating">
+                                <div class="review-card__stars">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                </div>
+                                <span class="review-card__score">5.0</span>
+                            </div>
+                        </header>
+                        <div class="review-card__game">
+                            <img src="assets/images/valorant.jpg" alt="Valorant" class="review-card__game-img">
+                            <span class="review-card__game-name">Valorant</span>
+                        </div>
+                        <h3 class="review-card__title">Melhor FPS tático atual!</h3>
+                        <p class="review-card__content">
+                            Cheguei ao Radiant depois de 2 anos jogando. O jogo recompensa quem dedica tempo para
+                            melhorar. Os agentes novos sempre trazem mecânicas interessantes. A Riot sabe o que
+                            faz quando se trata de jogos competitivos.
+                        </p>
+                        <div class="review-card__pros-cons">
+                            <div class="review-card__pros">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                                    Prós
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Competitivo justo</li>
+                                    <li>Atualizações frequentes</li>
+                                    <li>Esports forte</li>
+                                </ul>
+                            </div>
+                            <div class="review-card__cons">
+                                <span class="review-card__label">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    Contras
+                                </span>
+                                <ul class="review-card__list">
+                                    <li>Requer muito tempo</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <footer class="review-card__footer">
+                            <div class="review-card__meta">
+                                <span class="review-card__playtime">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+                                    3.4K horas
+                                </span>
+                                <span class="review-card__date">há 4 dias</span>
+                            </div>
+                            <div class="review-card__actions">
+                                <button class="review-card__action-btn" aria-label="Útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+                                    <span>734</span>
+                                </button>
+                                <button class="review-card__action-btn" aria-label="Não útil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z"/></svg>
+                                    <span>12</span>
+                                </button>
+                            </div>
+                        </footer>
+                    </article>
+                </div>
+
+                <!-- Paginação -->
+                <div class="reviews__pagination animate-on-scroll">
+                    <button class="reviews__page-btn reviews__page-btn--prev" aria-label="Página anterior" disabled>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                    </button>
+                    <div class="reviews__page-numbers">
+                        <button class="reviews__page-num reviews__page-num--active">1</button>
+                        <button class="reviews__page-num">2</button>
+                        <button class="reviews__page-num">3</button>
+                        <span class="reviews__page-ellipsis">...</span>
+                        <button class="reviews__page-num">42</button>
+                    </div>
+                    <button class="reviews__page-btn reviews__page-btn--next" aria-label="Próxima página">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                    </button>
+                </div>
+
+                <!-- CTA para escrever review -->
+                <div class="reviews__cta animate-on-scroll">
+                    <div class="reviews__cta-content">
+                        <h3 class="reviews__cta-title">Compartilhe sua opinião!</h3>
+                        <p class="reviews__cta-text">Jogou algum dos nossos jogos? Deixe sua avaliação e ajude outros gamers.</p>
+                    </div>
+                    <button class="btn btn--primary reviews__cta-btn" onclick="GameZone.openReviewModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                        Escrever Review
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================
+             TRAILER SECTION - Seção de trailers
+             ============================================ -->
+        <section class="trailers section" aria-labelledby="trailers-title">
+            <div class="container">
+                <header class="section__header">
+                    <span class="section__badge"><span class="section__badge-indicator" aria-hidden="true"></span>Em Destaque</span>
+                    <h2 class="section__title" id="trailers-title">
+                        Trailers <span class="text-gradient">Épicos</span>
+                    </h2>
+                </header>
+
+                <div class="trailer-showcase animate-on-scroll">
+                    <div class="trailer-showcase__main">
+                        <div class="trailer-showcase__video">
+                            <video
+                                id="trailerPlayer"
+                                class="trailer-showcase__player"
+                                controls
+                                preload="metadata"
+                                poster="assets/images/cypher_future.jpg"
+                            >
+                                <source src="assets/movies/video.mp4" type="video/mp4">
+                                Seu navegador não suporta reprodução de vídeo em MP4.
+                            </video>
+                            <div class="trailer-showcase__info">
+                                <p class="trailer-showcase__label">Trailer em destaque</p>
+                                <h3 class="trailer-showcase__title" id="trailerTitle">Cyber Future 2078</h3>
+                                <p class="trailer-showcase__subtitle" id="trailerSubtitle">Trailer Oficial de Lançamento</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Thumbnails de outros trailers -->
+                    <div class="trailer-showcase__list">
+                        <button
+                            class="trailer-thumb"
+                            onclick="GameZone.playTrailer(this)"
+                            data-video="assets/movies/video.mp4"
+                            data-poster="assets/images/elden-ring.jpg"
+                            data-title="Elden Ring"
+                            data-subtitle="Gameplay Reveal"
+                        >
+                            <img src="assets/images/elden-ring.jpg" alt="Elden Ring" class="trailer-thumb__img">
+                            <div class="trailer-thumb__content">
+                                <span class="trailer-thumb__indicator" aria-hidden="true"></span>
+                                <span class="trailer-thumb__title">Elden Ring</span>
+                                <span class="trailer-thumb__subtitle">Gameplay Reveal</span>
+                            </div>
+                        </button>
+                        <button
+                            class="trailer-thumb"
+                            onclick="GameZone.playTrailer(this)"
+                            data-video="assets/movies/video.mp4"
+                            data-poster="assets/images/god-of-war.jpg"
+                            data-title="God of War"
+                            data-subtitle="Trailer Cinemático"
+                        >
+                            <img src="assets/images/god-of-war.jpg" alt="God of War" class="trailer-thumb__img">
+                            <div class="trailer-thumb__content">
+                                <span class="trailer-thumb__indicator" aria-hidden="true"></span>
+                                <span class="trailer-thumb__title">God of War</span>
+                                <span class="trailer-thumb__subtitle">Trailer Cinemático</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="footer__container container">
+            <div class="footer__brand">
+                <a href="index.html" class="footer__logo">
+                    Game<span class="footer__logo-highlight">Zone</span>
+                </a>
+                <p class="footer__description">
+                    Seu portal definitivo para o mundo dos games.
+                </p>
+            </div>
+
+            <nav class="footer__nav" aria-label="Links do rodapé">
+                <h4 class="footer__nav-title">Links Rápidos</h4>
+                <ul class="footer__nav-list">
+                    <li><a href="index.html" class="footer__nav-link">Home</a></li>
+                    <li><a href="games.html" class="footer__nav-link">Jogos</a></li>
+                    <li><a href="contact.html" class="footer__nav-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer__social">
+                <h4 class="footer__social-title">Siga-nos</h4>
+                <div class="footer__social-links">
+                    <a href="#" class="footer__social-link" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Discord">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="YouTube">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="#" class="footer__social-link" aria-label="Twitch">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <div class="container">
+                <p class="footer__copyright">
+                    &copy; 2025 GameZone. Todos os direitos reservados.
+                </p>
+                <p class="footer__credit">
+                    Desenvolvido para Atividade Avaliativa
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal__backdrop" id="modalBackdrop"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modalClose" aria-label="Fechar modal">×</button>
+            <div class="modal__body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" aria-label="Voltar ao topo">
+        <span class="back-to-top__arrow">↑</span>
+    </button>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
